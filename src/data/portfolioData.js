@@ -79,13 +79,13 @@ export const projects = [
     category: 'Fullstack',
     tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Tailwind'],
     image: '/Portfolio/assets/cuentita-preview.jpg',
-    link: 'https://cuentita1.vercel.app',
+    link: 'https://cuentita-finanzas.vercel.app',
     github: null
   },
   {
     id: 4,
     title: 'Oudora',
-    description: 'E-commerce de perfumería de nicho: catálogo por marcas, checkout en cuotas con MercadoPago, pedidos por WhatsApp y panel de administración propio.',
+    description: 'E-commerce de perfumería de nicho: catálogo por marcas, formulario de pedido que automatiza la consulta y lleva a WhatsApp, y panel de administración propio.',
     image: '/Portfolio/assets/oudora-preview.png',
     category: 'Fullstack',
     tech: ['Astro', 'TypeScript', 'Supabase', 'PostgreSQL'],
