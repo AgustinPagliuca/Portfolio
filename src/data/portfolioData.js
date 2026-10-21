@@ -5,7 +5,7 @@ export const personalInfo = {
   lastName: 'Pagliuca',
   fullName: 'Agustín Pagliuca',
   title: 'Desarrollador Fullstack',
-  subtitle: 'React · Spring · .NET · SQL',
+  subtitle: 'React · Next.js · .NET · PostgreSQL',
   yearsExperience: '+2',
   email: 'agustinpagliuca1@gmail.com',
   location: 'Buenos Aires, Argentina',
@@ -13,13 +13,13 @@ export const personalInfo = {
   github: 'https://github.com/AgustinPagliuca',
   profileImage: '/Portfolio/foto-perfil.jpeg',
   cvUrl: '/Portfolio/Agustin_Pagliuca_CV_Fullstack_ES.pdf',
-  seoDescription: 'Portfolio de Agustín Pagliuca, Desarrollador Fullstack con experiencia en React y SQL Server. Especializándome en backend con Java, Spring, C# y .NET Core. Buenos Aires, Argentina.'
+  seoDescription: 'Portfolio de Agustín Pagliuca, Desarrollador Fullstack con experiencia en React y SQL Server. React y Next.js en el front, C#/.NET y PostgreSQL en el back. Buenos Aires, Argentina.'
 };
 
 export const heroStats = [
   { label: 'para proyectos', value: 'Disponible', live: true },
   { label: 'de experiencia', value: '+2 años' },
-  { label: 'en producción', value: '4 proyectos' },
+  { label: 'en producción', value: '5 proyectos' },
   { label: 'Argentina', value: 'Buenos Aires' }
 ];
 
@@ -33,14 +33,14 @@ export const expertise = [
   {
     num: '02',
     title: 'Backend',
-    tag: 'Java · Spring · C# · .NET',
-    description: 'APIs RESTful y lógica de negocio robusta con ASP.NET Core y Spring, autenticación con roles y arquitectura en capas.'
+    tag: 'Next.js · C# · .NET · SQL',
+    description: 'APIs y lógica de negocio: server actions en Next.js, ASP.NET Core con arquitectura en capas, autenticación con roles y reglas de acceso aplicadas en la base.'
   },
   {
     num: '03',
     title: 'Datos & APIs',
-    tag: 'SQL Server · EF Core',
-    description: 'Modelado de bases de datos, consultas eficientes en SQL Server e integración de datos con Entity Framework y Supabase.'
+    tag: 'PostgreSQL · Supabase · SQL Server · EF Core',
+    description: 'Modelado de bases de datos y seguridad a nivel de fila (RLS) en PostgreSQL con Supabase; consultas en SQL Server e integración con Entity Framework.'
   }
 ];
 
@@ -74,13 +74,12 @@ export const experience = [
 export const projects = [
   {
     id: 5,
-    title: 'BurgApp',
-    description: 'App mobile para descubrir hamburgueserías: tendencias, lugares cerca tuyo y recomendaciones personalizadas, con mapa, reseñas y diario de visitas.',
-    category: 'Mobile',
-    tech: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
-    comingSoon: true,
-    eta: '2026',
-    link: null,
+    title: 'Cuentita',
+    description: 'App para llevar la plata: cada persona registra gastos, ingresos y metas de ahorro en un espacio personal privado, y comparte solo lo que decide (gastos comunes y metas en conjunto). Responde una pregunta: con lo que podés apartar por mes, ¿llegás a la meta antes de la fecha?, ajustada por inflación.',
+    category: 'Fullstack',
+    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Tailwind'],
+    image: '/Portfolio/assets/cuentita-preview.jpg',
+    link: 'https://cuentita1.vercel.app',
     github: null
   },
   {
@@ -128,7 +127,7 @@ export const projects = [
 export const aboutMe = {
   paragraphs: [
     'Estudiante de Analista de Sistemas y desarrollador fullstack, apasionado por la programación desde temprana edad. Con experiencia en React, desarrollo de interfaces y consumo de APIs RESTful, y sólidos conocimientos en SQL Server y metodologías ágiles.',
-    'Hoy estoy enfocando mi crecimiento en el backend con Java, Spring, C# y .NET Core para crear soluciones robustas y escalables.',
+    'Hoy estoy enfocando mi crecimiento en el backend: Next.js con TypeScript y, sobre todo, PostgreSQL — políticas de acceso por fila, funciones y triggers, con tests sobre el esquema.',
     'Me motiva trabajar en equipos colaborativos — con experiencia real en Scrum y Jira — y aportar soluciones que aguanten el paso del tiempo.'
   ]
 };

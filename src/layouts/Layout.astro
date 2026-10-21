@@ -7,7 +7,7 @@ export interface Props {
 }
 
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site).href.replace(/\/$/, '');
-const { title, description = 'Portfolio de Agustín Pagliuca, Desarrollador Fullstack con experiencia en React y SQL Server. Especializándome en backend con Java, Spring, C# y .NET Core. Buenos Aires, Argentina.' } = Astro.props;
+const { title, description = 'Portfolio de Agustín Pagliuca, Desarrollador Fullstack con experiencia en React y SQL Server. React y Next.js en el front, C#/.NET y PostgreSQL en el back. Buenos Aires, Argentina.' } = Astro.props;
 const ogImage = `${siteUrl}/foto-perfil.jpeg`;
 ---
 
@@ -18,7 +18,7 @@ const ogImage = `${siteUrl}/foto-perfil.jpeg`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <meta name="author" content="Agustín Pagliuca" />
-  <meta name="keywords" content="desarrollador fullstack, react, .net, spring, c#, sql server, portfolio, buenos aires, argentina" />
+  <meta name="keywords" content="desarrollador fullstack, react, .net, next.js, typescript, c#, postgresql, supabase, sql server, portfolio, buenos aires, argentina" />
   <meta name="generator" content={Astro.generator} />
   <meta name="theme-color" content="#0C0E0F" />
 
