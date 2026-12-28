@@ -1,30 +1,24 @@
-# Portfolio — Agustín Pagliuca
+# Portfolio de Agustín Pagliuca
 
-Portfolio personal desarrollado con **Astro** y **React**, donde presento mi experiencia, proyectos y stack tecnológico.
+Mi portfolio personal, en español e inglés: https://agustinpagliuca.github.io/Portfolio/
 
-## Tech Stack
-
-- [Astro](https://astro.build/) — framework principal
-- [React](https://react.dev/) — componentes interactivos
-- [Tailwind CSS](https://tailwindcss.com/) — estilos
-- [Lucide React](https://lucide.dev/) — iconos
-
-## Secciones
-
-- **Hero** — presentacion y links de contacto
-- **Experiencia** — trayectoria profesional y formacion
-- **Proyectos** — trabajos destacados con links y tecnologias usadas
-- **Tecnologias** — stack completo (Frontend, Backend, Herramientas)
-- **Sobre mi** — descripcion personal y CV descargable
+Hecho con Next.js, React, TypeScript y Tailwind CSS. Se exporta como sitio estático y se publica en GitHub Pages con cada push a `main`.
 
 ## Correr localmente
 
 ```bash
 pnpm install
-pnpm run dev
+pnpm dev
 ```
 
-Abre [http://localhost:4321](http://localhost:4321) en el navegador.
+Abrí http://localhost:3000/Portfolio (en inglés, http://localhost:3000/Portfolio/en).
+
+## Dónde está cada cosa
+
+- `lib/content.ts`: todos los textos, en los dos idiomas, y la lista de proyectos.
+- `components/portfolio.tsx`: la página.
+- `assets/`: la foto y las portadas de los proyectos.
+- `public/`: los CV.
 
 ## Contacto
 

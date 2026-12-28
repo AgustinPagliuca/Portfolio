@@ -1,7 +1,9 @@
 # build output
 dist/
-# generated types
-.astro/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
 # dependencies
 node_modules/
