@@ -3,6 +3,7 @@ import cinecore from "@/assets/cinecore.jpg";
 import cuentita from "@/assets/cuentita.jpg";
 import espacioDermico from "@/assets/espacio-dermico.jpg";
 import oudora from "@/assets/oudora.jpg";
+import tikiTiki from "@/assets/tiki-tiki.jpg";
 
 export type Locale = "es" | "en";
 
@@ -17,41 +18,60 @@ export const LINKEDIN = "https://www.linkedin.com/in/agustin-pagliuca-6836b7237/
 export const SECTIONS = ["sobre-mi", "proyectos", "experiencia", "contacto"] as const;
 export type SectionId = (typeof SECTIONS)[number];
 
-type ProjectId = "cuentita" | "oudora" | "cinecore" | "espacioDermico";
+type ProjectId = "cuentita" | "oudora" | "cinecore" | "tikiTiki" | "espacioDermico";
+type ProjectKind = "client" | "personal" | "team";
 
 /** Lo que no cambia con el idioma. */
 export const PROJECTS: {
   id: ProjectId;
   name: string;
-  href: string;
+  kind: ProjectKind;
+  /** Al menos uno de los dos. Sin `code`, el repositorio es privado. */
+  site?: string;
+  code?: string;
   image: StaticImageData;
   tech: string;
 }[] = [
   {
     id: "cuentita",
     name: "Cuentita",
-    href: "https://cuentita-finanzas.vercel.app",
+    kind: "personal",
+    site: "https://cuentita-finanzas.vercel.app",
     image: cuentita,
     tech: "Next.js, TypeScript, PostgreSQL, Supabase, Tailwind",
   },
   {
     id: "oudora",
     name: "Oudora",
-    href: "https://oudora-teal.vercel.app/",
+    kind: "client",
+    site: "https://oudora-teal.vercel.app/",
+    code: "https://github.com/AgustinPagliuca/Oudora",
     image: oudora,
     tech: "Astro, TypeScript, Supabase, PostgreSQL",
   },
   {
     id: "cinecore",
     name: "CineCore",
-    href: "https://github.com/AgustinPagliuca/CineCore",
+    kind: "personal",
+    code: "https://github.com/AgustinPagliuca/CineCore",
     image: cinecore,
     tech: "C#, ASP.NET Core MVC, EF Core, SQL Server",
   },
   {
+    id: "tikiTiki",
+    name: "Tiki-Tiki Studios",
+    kind: "team",
+    site: "https://tiki-tiki-studios-web-page.vercel.app",
+    code: "https://github.com/AgustinPagliuca/Tiki-Tiki-Studios-Web-Page",
+    image: tikiTiki,
+    tech: "Next.js, React, TypeScript, CSS Modules",
+  },
+  {
     id: "espacioDermico",
     name: "Espacio Dérmico",
-    href: "https://espaciodermico.com.ar/",
+    kind: "client",
+    site: "https://espaciodermico.com.ar/",
+    code: "https://github.com/AgustinPagliuca/EspacioDermico",
     image: espacioDermico,
     tech: "React, Vite, Tailwind",
   },
@@ -69,6 +89,8 @@ type Content = {
   cv: { label: string; file: string };
   about: [string, ...string[]];
   projectsTitle: string;
+  projectKinds: Record<ProjectKind, string>;
+  projectLinks: { site: string; code: string };
   projects: Record<ProjectId, { alt: string; text: string }>;
   experienceTitle: string;
   experience: { dates: string; title: string; place: string; text: string }[];
@@ -102,6 +124,8 @@ export const CONTENT: Record<Locale, Content> = {
       "Estoy disponible para sumarme a un equipo o tomar proyectos freelance.",
     ],
     projectsTitle: "Proyectos",
+    projectKinds: { client: "Cliente real", personal: "Proyecto personal", team: "Proyecto en equipo" },
+    projectLinks: { site: "Sitio", code: "Código" },
     projects: {
       cuentita: {
         alt: "Pantalla de Cuentita en un teléfono: una meta de viaje con el 60 % ahorrado",
@@ -113,7 +137,11 @@ export const CONTENT: Record<Locale, Content> = {
       },
       cinecore: {
         alt: "Portada de CineCore: filas de butacas con dos lugares elegidos",
-        text: "Sistema de administración de cine. Maneja películas, salas y funciones, con reserva visual de butacas, panel de empleados y acceso por roles.",
+        text: "Sistema de reservas para un complejo de cines. Los clientes eligen hasta 8 butacas en un mapa de la sala, y los empleados administran películas, salas y funciones.",
+      },
+      tikiTiki: {
+        alt: "Portada de Tiki-Tiki Studios con su juego Vetus Rex",
+        text: "Sitio de un estudio independiente de videojuegos de Argentina, en español e inglés. Presenta al estudio y su primer juego, Vetus Rex.",
       },
       espacioDermico: {
         alt: "Portada de Espacio Dérmico con un tratamiento facial",
@@ -132,7 +160,7 @@ export const CONTENT: Record<Locale, Content> = {
         dates: "2024 a hoy",
         title: "Desarrollador fullstack freelance",
         place: "Independiente",
-        text: "Sitios y apps para clientes: interfaces con React y Tailwind, bases de datos en PostgreSQL y SQL Server, e integración de APIs REST.",
+        text: "Sitios y apps para clientes: interfaces con React y Tailwind, bases de datos en PostgreSQL, e integración de APIs REST.",
       },
       {
         dates: "2022 a 2024",
@@ -141,11 +169,12 @@ export const CONTENT: Record<Locale, Content> = {
         text: "JavaScript avanzado, responsive web design e introducción a la programación.",
       },
     ],
-    techTitle: "Tecnologías",
+    techTitle: "Tecnologías e idiomas",
     tech: [
       { area: "Frontend", items: "React, Next.js, TypeScript, Tailwind" },
       { area: "Backend", items: "C#, .NET, ASP.NET Core, Next.js" },
       { area: "Datos", items: "PostgreSQL, Supabase, SQL Server, EF Core" },
+      { area: "Idiomas", items: "Español nativo, inglés avanzado (C1, certificado EF SET)" },
     ],
     contactTitle: "Hablemos",
     contactText: "Escribime por un puesto, un proyecto o una consulta.",
@@ -173,6 +202,8 @@ export const CONTENT: Record<Locale, Content> = {
       "I’m available to join a team or take on freelance projects.",
     ],
     projectsTitle: "Projects",
+    projectKinds: { client: "Real client", personal: "Personal project", team: "Team project" },
+    projectLinks: { site: "Website", code: "Code" },
     projects: {
       cuentita: {
         alt: "Cuentita on a phone: a travel goal with 60% saved",
@@ -184,7 +215,11 @@ export const CONTENT: Record<Locale, Content> = {
       },
       cinecore: {
         alt: "CineCore cover: rows of cinema seats with two selected",
-        text: "A cinema management system. It handles movies, screens and showtimes, with visual seat booking, a staff panel and role-based access.",
+        text: "A booking system for a cinema complex. Customers pick up to 8 seats on a map of the room, and staff manage movies, screens and showtimes.",
+      },
+      tikiTiki: {
+        alt: "Tiki-Tiki Studios home page with its game Vetus Rex",
+        text: "Website for an independent game studio from Argentina, in Spanish and English. It introduces the studio and its first game, Vetus Rex.",
       },
       espacioDermico: {
         alt: "Espacio Dérmico home page showing a facial treatment",
@@ -203,7 +238,7 @@ export const CONTENT: Record<Locale, Content> = {
         dates: "2024 to now",
         title: "Freelance full-stack developer",
         place: "Self-employed",
-        text: "Websites and apps for clients: interfaces with React and Tailwind, PostgreSQL and SQL Server databases, and REST API integration.",
+        text: "Websites and apps for clients: interfaces with React and Tailwind, PostgreSQL databases, and REST API integration.",
       },
       {
         dates: "2022 to 2024",
@@ -212,11 +247,12 @@ export const CONTENT: Record<Locale, Content> = {
         text: "Advanced JavaScript, responsive web design and introduction to programming.",
       },
     ],
-    techTitle: "Technologies",
+    techTitle: "Technologies and languages",
     tech: [
       { area: "Frontend", items: "React, Next.js, TypeScript, Tailwind" },
       { area: "Backend", items: "C#, .NET, ASP.NET Core, Next.js" },
       { area: "Data", items: "PostgreSQL, Supabase, SQL Server, EF Core" },
+      { area: "Languages", items: "Native Spanish, advanced English (C1, EF SET certified)" },
     ],
     contactTitle: "Get in touch",
     contactText: "Write to me about a role, a project or a question.",
